@@ -22,6 +22,7 @@ public class AccountPage extends BasePage {
     private static final By SUBMIT = By.cssSelector("form button[type='submit']");
     private static final By MESSAGE = By.cssSelector("span.error");
     private static final By LOGOUT = By.cssSelector("button.logout");
+    private static final By HOME = By.cssSelector("button.home");
 
     /** Wall-clock second of the last submitted transaction; see waitForNextSecond(). */
     private long lastTransactionSecond = -1;
@@ -109,6 +110,12 @@ public class AccountPage extends BasePage {
         waitForNextSecond();
         click(TRANSACTIONS_TAB);
         return new TransactionsPage(driver).waitForLoad();
+    }
+
+    /** The Home button in the top bar returns to the landing page without logging the customer out of localStorage. */
+    public LoginPage home() {
+        click(HOME);
+        return new LoginPage(driver).waitForLoad();
     }
 
     public CustomerLoginPage logout() {

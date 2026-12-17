@@ -71,6 +71,12 @@ public class LoginSteps {
         assertTrue(ctx.driver().getCurrentUrl().endsWith("#/customer"), ctx.driver().getCurrentUrl());
     }
 
+    @Then("I am on the landing page")
+    public void iAmOnTheLandingPage() {
+        assertTrue(ctx.login().isDisplayed(), "Customer Login and Bank Manager Login are shown");
+        assertTrue(ctx.driver().getCurrentUrl().endsWith("#/login"), ctx.driver().getCurrentUrl());
+    }
+
     @Then("I am on the account page")
     public void iAmOnTheAccountPage() {
         assertTrue(ctx.driver().getCurrentUrl().endsWith("#/account"), ctx.driver().getCurrentUrl());

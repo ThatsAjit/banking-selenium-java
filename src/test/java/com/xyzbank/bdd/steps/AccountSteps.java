@@ -38,6 +38,21 @@ public class AccountSteps {
         ctx.setTransactions(ctx.account().openTransactions());
     }
 
+    @When("I sort the transactions by date")
+    public void iSortTheTransactionsByDate() {
+        ctx.transactions().sortByDate();
+    }
+
+    @When("I go back from the transactions list")
+    public void iGoBackFromTheTransactionsList() {
+        ctx.setAccount(ctx.transactions().back());
+    }
+
+    @When("I go home from the account page")
+    public void iGoHomeFromTheAccountPage() {
+        ctx.setLogin(ctx.account().home());
+    }
+
     @When("I reset the transactions")
     public void iResetTheTransactions() {
         ctx.transactions().reset();

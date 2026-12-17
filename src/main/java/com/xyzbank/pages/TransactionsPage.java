@@ -11,6 +11,7 @@ public class TransactionsPage extends BasePage {
     private static final By BACK = By.cssSelector("button[ng-click='back()']");
     private static final By RESET = By.cssSelector("button[ng-click='reset()']");
     private static final By ROWS = By.cssSelector("table tbody tr");
+    private static final By DATE_HEADER = By.cssSelector("table thead a[ng-click*='sortType']");
 
     public TransactionsPage(WebDriver driver) {
         super(driver);
@@ -35,6 +36,16 @@ public class TransactionsPage extends BasePage {
 
     public int rowCount() {
         return driver.findElements(ROWS).size();
+    }
+
+    /** Clicks the Date-Time header, which flips the sort order; waits until the row order has changed. */
+    public TransactionsPage sortByDate() {
+        List<List<String>> before = rows();
+        click(DATE_HEADER);
+        if (before.size() > 1) {
+            waitUntil(d -> !rows().equals(before));
+        }
+        return this;
     }
 
     public TransactionsPage reset() {

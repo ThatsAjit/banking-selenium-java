@@ -28,6 +28,15 @@ public class LoginPage extends BasePage {
         return this;
     }
 
+    public LoginPage waitForLoad() {
+        waitForVisible(CUSTOMER_LOGIN);
+        return this;
+    }
+
+    public boolean isDisplayed() {
+        return waitForVisible(CUSTOMER_LOGIN).isDisplayed() && waitForVisible(MANAGER_LOGIN).isDisplayed();
+    }
+
     public CustomerLoginPage customerLogin() {
         click(CUSTOMER_LOGIN);
         return new CustomerLoginPage(driver).waitForLoad();

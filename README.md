@@ -22,7 +22,7 @@ second, the range input fails validation and the list renders empty.
 `AccountPage` waits for a new second before submitting a transaction and before
 opening the list, so scenarios stay deterministic.
 
-## Features and scenarios (17)
+## Features and scenarios (22)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -43,6 +43,11 @@ opening the list, so scenarios stay deterministic.
 | manager | Search filters the customers list |
 | manager | Deleting a customer removes the row |
 | end_to_end (`@e2e`) | A customer created by the manager can log in, deposit and see the transaction |
+| accounts (`@accounts`) | An account opened in Pound shows that currency when the customer logs in |
+| accounts | The customers list shows the newly opened account against the customer |
+| accounts | Clicking the date header lists the newest transaction first |
+| accounts | Going back from the transactions list keeps the balance |
+| accounts | The Home button on the account page returns to the landing page |
 
 ## Running
 
@@ -92,6 +97,6 @@ src/test/java/com/xyzbank/bdd/
   context/ScenarioContext.java      state shared between steps
   steps/                            LoginSteps, AccountSteps, ManagerSteps
 src/test/resources/
-  features/                         customer_login, account_transactions, manager, end_to_end
+  features/                         customer_login, account_transactions, manager, end_to_end, accounts
   config.properties
 ```
